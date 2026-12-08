@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan CRM | Mobile Admin</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f2f5fa;
+            font-family: Arial, sans-serif;
+            padding-bottom: 80px;
+        }
+
+        .top-header {
+            background: #17365d;
+            color: white;
+            padding: 22px 18px;
+            border-radius: 0 0 22px 22px;
+        }
+
+        .top-header h4 {
+            font-weight: bold;
+        }
+
+        .stat-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            min-height: 115px;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #17365d;
+        }
+
+        .section-title {
+            font-weight: bold;
+            color: #17365d;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 14px;
+            padding: 17px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            text-decoration: none;
+            color: #212529;
+            display: block;
+        }
+
+        .menu-card:hover {
+            background: #eaf1fa;
+            color: #17365d;
+        }
+
+        .menu-card h6 {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .menu-card small {
+            color: #6c757d;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            padding: 12px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Header -->
+<div class="top-header">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h4>Loan CRM</h4>
+            <p class="mb-0">Admin Mobile Dashboard</p>
+        </div>
+
+        <span class="badge bg-success">ADMIN</span>
+    </div>
+
+    <h6 class="mt-4 mb-1">
+        Welcome, {{ request.user.username }}
+    </h6>
+
+    <small>Manage your loan operations</small>
+</div>
+
+
+<div class="container-fluid px-3 mt-4">
+
+    <!-- Statistics -->
+    <h5 class="section-title mb-3">Overview</h5>
+
+    <div class="row g-3">
+
+        <div class="col-6">
+            <div class="card stat-card p-3">
+                <small>Total Leads</small>
+                <div class="stat-number">{{ total_leads }}</div>
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="card stat-card p-3">
+                <small>Total Staff</small>
+                <div class="stat-number">{{ total_staff }}</div>
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="card stat-card p-3">
+                <small>Total Calls</small>
+                <div class="stat-number">{{ total_calls }}</div>
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="card stat-card p-3">
+                <small>Loan Applications</small>
+                <div class="stat-number">{{ total_applications }}</div>
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="card stat-card p-3">
+                <small>Pending Documents</small>
+                <div class="stat-number text-warning">
+                    {{ pending_documents }}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="card stat-card p-3">
+                <small>Pending Applications</small>
+                <div class="stat-number text-danger">
+                    {{ pending_applications }}
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Management Menu -->
+    <h5 class="section-title mt-4 mb-3">Management</h5>
+
+    <a href="/django-admin/leads/lead/" class="menu-card">
+        <h6>Lead Management</h6>
+        <small>Add customers and assign leads to staff</small>
+    </a>
+
+    <a href="/django-admin/accounts/user/" class="menu-card">
+        <h6>Staff Management</h6>
+        <small>Create and manage employee accounts</small>
+    </a>
+
+    <a href="/django-admin/calls/call/" class="menu-card">
+        <h6>Call Records</h6>
+        <small>View staff customer call records</small>
+    </a>
+
+    <a href="/django-admin/documents/document/" class="menu-card">
+        <h6>Document Verification</h6>
+        <small>Review uploaded customer documents</small>
+    </a>
+
+    <a href="/django-admin/loans/loanapplication/" class="menu-card">
+        <h6>Loan Applications</h6>
+        <small>Track approval and disbursement status</small>
+    </a>
+
+
+    <!-- Desktop Dashboard -->
+    <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-primary w-100 mt-3">
+        Desktop Admin Dashboard
+    </a>
+
+</div>
+
+
+<!-- Bottom Navigation -->
+<div class="bottom-nav">
+
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+
+        <button type="submit" class="btn btn-danger w-100">
+            Logout
+        </button>
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Staff Performance Report | Loan CRM</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6f9;
+            font-family: Arial, sans-serif;
+        }
+
+        .header {
+            background: #172554;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .report-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .table th {
+            background: #eaf0f8;
+            white-space: nowrap;
+        }
+
+        .table td {
+            vertical-align: middle;
+        }
+
+        .progress {
+            height: 10px;
+            min-width: 100px;
+        }
+
+        .staff-name {
+            font-weight: 600;
+            color: #172554;
+        }
+
+        .page-title {
+            font-weight: 600;
+        }
+
+        @media (max-width: 576px) {
+            .header {
+                padding: 18px;
+            }
+
+            .report-card {
+                padding: 12px;
+            }
+
+            .header h3 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container-fluid px-3 px-md-4 py-4">
+
+    <!-- Header -->
+    <div class="header">
+        <h3 class="page-title">Staff Performance Report</h3>
+
+        <p class="mb-1">
+            Employee Daily Performance Overview
+        </p>
+
+        <small>
+            Report Date: {{ today|date:"d M Y" }}
+        </small>
+    </div>
+
+    <!-- Report Table -->
+    <div class="report-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+
+            <h5 class="mb-0">Employee Performance Details</h5>
+
+            <span class="badge bg-primary">
+                Total Staff: {{ staff_reports|length }}
+            </span>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover">
+
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Staff Name</th>
+                        <th>Assigned Leads</th>
+                        <th>Today's Calls</th>
+                        <th>Total Calls</th>
+                        <th>Interested Customers</th>
+                        <th>Daily Target Progress</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for report in staff_reports %}
+
+                    <tr>
+
+                        <td>{{ forloop.counter }}</td>
+
+                        <td>
+                            <span class="staff-name">
+                                {{ report.staff.username }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ report.total_leads }}
+                        </td>
+
+                        <td>
+                            <span class="badge bg-info text-dark">
+                                {{ report.today_calls }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ report.total_calls }}
+                        </td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                {{ report.interested }}
+                            </span>
+                        </td>
+
+                        <td style="min-width: 160px;">
+
+                            <div class="d-flex justify-content-between mb-1">
+
+                                <small>
+                                    {{ report.today_calls }}/100 Calls
+                                </small>
+
+                                <small>
+                                    {{ report.call_progress }}%
+                                </small>
+
+                            </div>
+
+                            <div class="progress">
+
+                                <div
+                                    class="progress-bar bg-success"
+                                    role="progressbar"
+                                    aria-valuenow="{{ report.call_progress }}"
+                                    aria-valuemin="0"
+                                    aria-valuemax="100"
+                                    data-progress="{{ report.call_progress }}">
+                                </div>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">
+                            No staff members found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Back Button -->
+    <div class="mt-4">
+
+        <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">
+            Back to Admin Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    document.querySelectorAll(".progress-bar").forEach(function (bar) {
+
+        const progress = parseInt(bar.dataset.progress) || 0;
+
+        bar.style.width = progress + "%";
+
+    });
+
+});
+</script>
+
+</body>
+</html>

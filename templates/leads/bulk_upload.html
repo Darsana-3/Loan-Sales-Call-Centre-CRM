@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulk Lead Upload | Loan CRM</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container py-5">
+
+    <div class="card shadow-sm mx-auto" style="max-width:650px;">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Bulk Lead Upload</h4>
+        </div>
+
+        <div class="card-body">
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-info">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <p>Upload customer leads using a CSV file.</p>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <label class="form-label">Select CSV File</label>
+
+                <input type="file"
+                       name="csv_file"
+                       class="form-control mb-3"
+                       accept=".csv"
+                       required>
+
+                <button type="submit" class="btn btn-primary">
+                    Upload Leads
+                </button>
+
+                <a href="{% url 'admin_dashboard' %}"
+                   class="btn btn-secondary">
+                    Back
+                </a>
+            </form>
+
+            <hr>
+
+            <h6>CSV Format</h6>
+
+            <p class="small text-muted">
+                Required columns: name, phone, loan_type
+            </p>
+
+            <p class="small text-muted">
+                Optional columns: email, city, loan_amount, assigned_to
+            </p>
+
+            <p class="small">
+                Example: assigned_to should contain the staff username.
+            </p>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
